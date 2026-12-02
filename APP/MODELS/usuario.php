@@ -11,6 +11,13 @@ class Usuario {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    public static function buscarPorCI($ci) {
+        global $pdo;
+        $stmt = $pdo->prepare("SELECT CI_usu FROM nuevo_usu WHERE CI_usu = ?");
+        $stmt->execute([$ci]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
     public static function crear($ci, $nombre, $apellidoPaterno, $apellidoMaterno, $telefono, $correo, $fecha_nacimiento, $passwordHash, $rol = 'usuario') {
         global $pdo;
         $stmt = $pdo->prepare("INSERT INTO nuevo_usu (CI_usu, nombre, apellido_paterno, apellido_materno, telefono, correo, fecha_nacimiento, contrasena, rol) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");

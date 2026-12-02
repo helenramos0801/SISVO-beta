@@ -249,7 +249,16 @@ class AuthController
             session_start();
         }
 
-        $ci               = trim($_POST['CI_usu'] ?? '');
+        $ciNumero         = trim($_POST['ci_numero'] ?? $_POST['CI_usu'] ?? '');
+        $ciExtension      = trim($_POST['ci_extension'] ?? '');
+
+        // Formar el CI combinando número y extensión (ej: 1234567 LP)
+        if ($ciExtension !== '' && $ciExtension !== 'S/E') {
+            $ci = $ciNumero . ' ' . $ciExtension;
+        } else {
+            $ci = $ciNumero;
+        }
+
         $nombre           = trim($_POST['nombre'] ?? $_POST['nombre_c_usu'] ?? '');
         $apellidoPaterno  = trim($_POST['apellido_paterno'] ?? '');
         $apellidoMaterno  = trim($_POST['apellido_materno'] ?? '');
@@ -260,12 +269,17 @@ class AuthController
         $rol              = 'usuario';
         $nombreCompleto   = trim(implode(' ', array_filter([$nombre, $apellidoPaterno, $apellidoMaterno])));
 
-        if (empty($ci) || empty($nombre) || empty($email) || empty($password) || empty($telefono) || empty($fecha_nacimiento)) {
+        if (empty($ciNumero) || empty($nombre) || empty($email) || empty($password) || empty($telefono) || empty($fecha_nacimiento)) {
             header("Location: /SISVOX/registro?error=campos_vacios");
             exit();
         }
 
-        if (!preg_match('/^[0-9]{1,10}$/', $telefono)) {
+        if (!preg_match('/^[0-9]{4,10}$/', $ciNumero)) {
+            header("Location: /SISVOX/registro?error=ci_invalido");
+            exit();
+        }
+
+        if (!preg_match('/^[0-9]{8}$/', $telefono)) {
             header("Location: /SISVOX/registro?error=telefono_invalido");
             exit();
         }
@@ -279,6 +293,11 @@ class AuthController
 
         if (Usuario::buscarPorEmail($email)) {
             header("Location: /SISVOX/registro?error=email_duplicado");
+            exit();
+        }
+
+        if (Usuario::buscarPorCI($ci)) {
+            header("Location: /SISVOX/registro?error=ci_duplicado");
             exit();
         }
 

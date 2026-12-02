@@ -482,11 +482,32 @@ switch ($route) {
         (new AdminController())->listado();
         break;
 
+    case 'admin/anuncios':
+        $_GET['e'] = 'anuncios';
+        require_once __DIR__ . '/../config/sisvo_conexion.php';
+        require_once __DIR__ . '/../APP/Controllers/AdminController.php';
+        (new AdminController())->listado();
+        break;
+
     case 'admin_listado':
     case 'admin/listado':
         require_once __DIR__ . '/../config/sisvo_conexion.php';
         require_once __DIR__ . '/../APP/Controllers/AdminController.php';
         (new AdminController())->listado();
+        break;
+
+    case 'admin_crear':
+    case 'admin/crear':
+        require_once __DIR__ . '/../config/sisvo_conexion.php';
+        require_once __DIR__ . '/../APP/Controllers/AdminController.php';
+        (new AdminController())->crear();
+        break;
+
+    case 'admin_guardar_nuevo':
+    case 'admin/guardar_nuevo':
+        require_once __DIR__ . '/../config/sisvo_conexion.php';
+        require_once __DIR__ . '/../APP/Controllers/AdminController.php';
+        (new AdminController())->guardarNuevo();
         break;
 
     case 'admin_editar':

@@ -144,8 +144,10 @@ $route = $_GET['route'] ?? 'home';
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            padding: 42px 20px 70px;
+            justify-content: flex-start;
+            align-items: stretch;
+            width: 100%;
+            padding: 32px 28px 70px;
         }
 
         /* Hero Section */
@@ -534,7 +536,7 @@ $route = $_GET['route'] ?? 'home';
                 require_once __DIR__ . '/../BECAS/index.php';
             ?>
         <?php else: ?>
-            <div style="max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 20px;">
+            <div style="max-width: 1400px; margin: 0 auto; width: 100%; padding: 0 12px;">
                 <?php
                     $viewPath = '';
 

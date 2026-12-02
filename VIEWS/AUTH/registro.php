@@ -20,8 +20,11 @@
         $erroresMap = [
             'campos_vacios'     => 'Completa todos los campos obligatorios.',
             'email_duplicado'   => 'Ese correo electrónico ya está registrado.',
-            'telefono_invalido' => 'El teléfono debe contener solo números (máximo 10 dígitos).',
+            'ci_duplicado'      => 'Esa cédula de identidad ya está registrada.',
+            'ci_invalido'       => 'El número de CI debe contener entre 4 y 10 dígitos numéricos.',
+            'telefono_invalido' => 'El celular debe contener solo números y tener exactamente 8 dígitos.',
             'edad_minima'       => 'Debes tener al menos 17 años para registrarte.',
+            'fallo_registro'    => 'Ocurrió un error al registrar la cuenta. Intenta nuevamente.',
         ];
         if (isset($erroresMap[$err])): ?>
             <div style="background:rgba(244,63,94,.14); border:1px solid rgba(244,63,94,.4); color:#fda4af; padding:10px 14px; border-radius:10px; font-size:13px; margin-bottom:14px;">
@@ -48,16 +51,34 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="CI_usu">Cedula de identidad</label>
-                    <input type="text" id="CI_usu" name="CI_usu" required placeholder="CI">
+                    <label for="ci_numero">Cédula de identidad</label>
+                    <div class="ci-group">
+                        <input type="text" id="ci_numero" name="ci_numero" required
+                               placeholder="Número CI" maxlength="10"
+                               pattern="[0-9]{4,10}" inputmode="numeric"
+                               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);">
+                        <select id="ci_extension" name="ci_extension" aria-label="Extensión de CI (opcional)">
+                            <option value="" selected>Ext.</option>
+                            <option value="LP" title="La Paz">LP</option>
+                            <option value="CB" title="Cochabamba">CB</option>
+                            <option value="SC" title="Santa Cruz">SC</option>
+                            <option value="CH" title="Chuquisaca">CH</option>
+                            <option value="OR" title="Oruro">OR</option>
+                            <option value="PT" title="Potosí">PT</option>
+                            <option value="TJ" title="Tarija">TJ</option>
+                            <option value="BE" title="Beni">BE</option>
+                            <option value="PD" title="Pando">PD</option>
+                            <option value="EXT" title="Extranjero">EXT</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="input-group">
-                    <label for="telefono">Teléfono (máx. 10 dígitos)</label>
-                    <input type="tel" id="telefono" name="telefono" required maxlength="10"
-                           pattern="[0-9]{1,10}" inputmode="numeric"
-                           oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);"
-                           placeholder="Solo números (ej: 71234567)">
+                    <label for="telefono">Celular (8 dígitos)</label>
+                    <input type="tel" id="telefono" name="telefono" required maxlength="8" minlength="8"
+                           pattern="[0-9]{8}" inputmode="numeric"
+                           oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8);"
+                           placeholder="Ej: 71234567">
                 </div>
 
                 <div class="input-group full-width">
